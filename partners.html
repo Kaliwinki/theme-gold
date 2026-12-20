@@ -1,0 +1,349 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="color-scheme" content="dark" /><meta name="description" content="Partner with OXON, an external sales force that secures contracts, subscriptions and sign-ups for your company." /><meta property="og:title" content="For partners — OXON" /><meta property="og:description" content="Partner with OXON, an external sales force that secures contracts, subscriptions and sign-ups for your company." /><meta property="og:type" content="website" /><meta property="og:image" content="https://kaliwinki.github.io/theme-gold/logo-oxon-banniere.png" /><meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" /><title>For partners — OXON</title><style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #000;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      canvas {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #toggle {
+        position: fixed;
+        z-index: 20;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        min-width: 44px;
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 2px;
+        background: rgba(0, 0, 0, 0.5);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+      #toggle:hover, #toggle:focus-visible {
+        background: rgba(0, 0, 0, 0.7);
+        border-color: rgba(216, 178, 106, 0.7);
+        color: #fff;
+        outline: none;
+      }
+      #fallback {
+        position: fixed;
+        z-index: 30;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        color: #ffd98a;
+        text-align: center;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      #veil {
+        position: fixed; inset: 0; z-index: 1; pointer-events: none;
+        background:
+          radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.78) 100%),
+          rgba(0, 0, 0, 0.55);
+      }
+      #topbar {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 10px max(18px, env(safe-area-inset-left, 0px));
+        background: rgba(0, 0, 0, 0.85);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      }
+      #topbar .brand { display: inline-flex; align-items: center; text-decoration: none; }
+      #langBtn {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 44px; padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2px;
+        background: rgba(0, 0, 0, 0.45);
+        color: rgba(255, 255, 255, 0.78);
+        font: inherit; font-size: 12px; font-weight: 500;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      #langBtn:hover, #langBtn:focus-visible {
+        border-color: rgba(216, 178, 106, 0.85); outline: none;
+      }
+      #langBtn .sep { color: rgba(255, 255, 255, 0.35); }
+      #langBtn .active { color: #e6c98c; }
+      #topbar .brand img {
+        display: block; height: 26px; width: auto;
+        mix-blend-mode: screen;
+      }
+      #centerMenu {
+        position: fixed; inset: 0; z-index: 10;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 22px;
+        --bloc: min(440px, calc(100vw - 48px));
+        pointer-events: none; padding: 76px 16px 24px;
+      }
+      #bigLogo {
+        display: block; width: var(--bloc); height: auto;
+      }
+      .rule {
+        width: 64px; height: 1px; border: 0; margin: 0;
+        background: linear-gradient(90deg, transparent, rgba(216, 178, 106, 0.9), transparent);
+      }
+      #centerMenu nav {
+        display: flex; flex-direction: column; gap: 10px;
+        align-items: stretch; justify-content: center;
+        width: var(--bloc);
+        pointer-events: auto;
+      }
+      #centerMenu nav a {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 60px; padding: 16px 20px;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 15px; font-weight: 500;
+        letter-spacing: 0.18em; text-transform: uppercase;
+        text-align: center; text-decoration: none; white-space: normal; overflow-wrap: anywhere;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 2px;
+        background: rgba(0, 0, 0, 0.45);
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      #centerMenu nav a:hover, #centerMenu nav a:focus-visible, #centerMenu nav a:active {
+        color: #fff;
+        border-color: rgba(216, 178, 106, 0.85);
+        background: rgba(216, 178, 106, 0.08);
+        outline: none;
+      }
+      #centerMenu nav a.cta {
+        color: #e6c98c;
+        border-color: rgba(216, 178, 106, 0.55);
+      }
+      @media (max-width: 640px) {
+        #topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
+        #topbar .brand img { height: 22px; }
+        #centerMenu { padding: 68px 20px 20px; gap: 18px; --bloc: min(420px, calc(100vw - 40px)); }
+        #centerMenu nav a { min-height: 56px; font-size: 13px; letter-spacing: 0.14em; }
+      }
+      @media (max-height: 700px) {
+        #centerMenu { gap: 14px; padding-top: 60px; --bloc: min(320px, 72vw); }
+        #centerMenu nav { gap: 8px; }
+        #centerMenu nav a { min-height: 48px; padding: 12px 14px; }
+      }
+    
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tagline{margin:0;color:rgba(255,255,255,.92);font-size:15px;letter-spacing:.16em;text-transform:uppercase;text-align:center;line-height:1.6;max-width:var(--bloc)}
+footer.site{position:relative;z-index:10;text-align:center;padding:28px 18px 84px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.9}
+footer.site a{color:rgba(255,255,255,.88);text-decoration:none;margin:0 8px}
+footer.site a:hover,footer.site a:focus-visible{color:#e6c98c;outline:1px solid rgba(216,178,106,.8);outline-offset:3px}
+footer.home{position:fixed;left:0;right:110px;bottom:0;z-index:15;padding:10px 14px;text-align:center}
+#topRight{display:flex;align-items:center;gap:10px}
+#backBtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:2px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.88);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+#backBtn:hover,#backBtn:focus-visible{border-color:rgba(216,178,106,.85);color:#fff;outline:2px solid rgba(216,178,106,.7);outline-offset:2px}
+main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:110px 22px 30px;color:rgba(255,255,255,.92)}
+main .logo{display:block;width:min(360px,80vw);height:auto;margin:0 auto 22px}
+main h1{text-align:center;font-size:30px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:#fff;line-height:1.35}
+main .rule{margin:0 auto 34px}
+main h2{font-size:17px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e6c98c;margin:38px 0 6px;line-height:1.5}
+main h2+.rule{width:44px;margin:0 0 16px;background:linear-gradient(90deg,rgba(216,178,106,.9),transparent)}
+main h3{color:#fff;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px}
+main p,main li{font-size:17px;line-height:1.75;color:rgba(255,255,255,.9)}
+main p{margin:0 0 16px}
+main figure{margin:0 0 30px}main figure img{display:block;width:100%;height:auto;border:1px solid rgba(216,178,106,.45);border-radius:2px}
+main figcaption{margin-top:10px;text-align:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+main ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+main ul.cards li{border:1px solid rgba(255,255,255,.2);border-radius:2px;background:rgba(0,0,0,.5);padding:16px 18px;font-size:15.5px;line-height:1.6}
+main ul.cards strong{display:block;color:#fff;font-weight:600;letter-spacing:.05em;margin-bottom:4px}
+main ol.steps{margin:0;padding-left:24px}main ol.steps li{margin-bottom:12px}
+main .cta{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:36px;padding:16px 20px;color:#e6c98c;font-size:15px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(216,178,106,.55);border-radius:2px;background:rgba(0,0,0,.5);text-align:center}
+main .cta:hover,main .cta:focus-visible{color:#fff;border-color:rgba(216,178,106,.9);background:rgba(216,178,106,.08);outline:2px solid rgba(216,178,106,.7);outline-offset:2px}
+form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:7px;color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:16px;text-transform:none;letter-spacing:normal}
+textarea{min-height:120px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid rgba(216,178,106,.85);outline-offset:1px}
+button.submit{min-height:56px;border:1px solid rgba(216,178,106,.65);background:rgba(216,178,106,.1);color:#e6c98c;font:inherit;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.notice{border:1px solid rgba(216,178,106,.45);background:rgba(0,0,0,.55);padding:16px 18px}
+#prepared{display:none;margin-top:18px}#prepared textarea{min-height:180px}
+@media(max-width:640px){main{padding:96px 20px 24px}main h1{font-size:23px}main p,main li{font-size:16px}main ul.cards{grid-template-columns:1fr}#backBtn{padding:10px 8px;letter-spacing:.06em}footer.home{right:0;padding-bottom:64px}}
+@media(max-height:760px){#centerMenu{gap:12px;padding-top:64px;padding-bottom:58px}#centerMenu nav a{min-height:48px;padding:10px 14px}#tagline{font-size:12px}}
+</style></head><body><header id="topbar"><a class="brand" href="index.html" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a><div id="topRight"><a id="backBtn" href="index.html" data-en="← Home" data-fr="← Accueil">← Home</a><button id="langBtn" type="button" aria-label="Switch to French / Passer en français"><span data-lang-label="en" class="active">EN</span><span class="sep" aria-hidden="true">|</span><span data-lang-label="fr">FR</span></button></div></header><main><img class="logo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" /><h1 data-en="For partners" data-fr="Pour les partenaires">For partners</h1><hr class="rule" aria-hidden="true" />
+<p data-en="Your company has an offer. OXON can sell it for you. As your external sales force, we represent your company with clients and secure contracts, subscriptions and sign-ups in your name, under your conditions." data-fr="Votre compagnie a une offre. OXON peut la vendre pour vous. Comme force de vente externe, nous représentons votre compagnie auprès des clients et nous obtenons des contrats, des abonnements et des souscriptions en votre nom, selon vos conditions.">Your company has an offer. OXON can sell it for you. As your external sales force, we represent your company with clients and secure contracts, subscriptions and sign-ups in your name, under your conditions.</p>
+<h2 data-en="Why work with OXON" data-fr="Pourquoi travailler avec OXON">Why work with OXON</h2><hr class="rule" aria-hidden="true" />
+<ul class="cards"><li data-en-html="&lt;strong&gt;A dedicated sales effort&lt;/strong&gt;Sales is our only job: presenting offers, answering questions and closing sign-ups properly." data-fr-html="&lt;strong&gt;Un effort de vente dédié&lt;/strong&gt;La vente est notre seul métier : présenter les offres, répondre aux questions et conclure les souscriptions correctement."><strong>A dedicated sales effort</strong>Sales is our only job: presenting offers, answering questions and closing sign-ups properly.</li><li data-en-html="&lt;strong&gt;Your brand, respected&lt;/strong&gt;We present your offer as you define it, with your conditions explained before any decision." data-fr-html="&lt;strong&gt;Votre marque, respectée&lt;/strong&gt;Nous présentons votre offre comme vous la définissez, avec vos conditions expliquées avant toute décision."><strong>Your brand, respected</strong>We present your offer as you define it, with your conditions explained before any decision.</li><li data-en-html="&lt;strong&gt;Follow-up after the sale&lt;/strong&gt;Clients can reach someone who knows the offer they signed up for." data-fr-html="&lt;strong&gt;Suivi après la vente&lt;/strong&gt;Les clients peuvent joindre quelqu&#x27;un qui connaît l&#x27;offre à laquelle ils ont souscrit."><strong>Follow-up after the sale</strong>Clients can reach someone who knows the offer they signed up for.</li></ul>
+<h2 data-en="How we start together" data-fr="Comment nous commençons ensemble">How we start together</h2><hr class="rule" aria-hidden="true" />
+<ol class="steps"><li data-en="We discuss your offer, your clients and your conditions." data-fr="Nous discutons de votre offre, de vos clients et de vos conditions.">We discuss your offer, your clients and your conditions.</li><li data-en="We agree on the mandate: what we sell, how we present it, and how results are reported." data-fr="Nous convenons du mandat : ce que nous vendons, comment nous le présentons et comment les résultats sont rapportés.">We agree on the mandate: what we sell, how we present it, and how results are reported.</li><li data-en="Our team is trained on your offer." data-fr="Notre équipe est formée sur votre offre.">Our team is trained on your offer.</li><li data-en="Sales begin, with follow-up and reporting." data-fr="Les ventes commencent, avec suivi et rapports.">Sales begin, with follow-up and reporting.</li></ol>
+<a class="cta" href="contact.html" data-en="Become a partner" data-fr="Devenir partenaire">Become a partner</a></main><footer class="site"><div>© 2026 OXON</div><nav aria-label="Footer"><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a><a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Privacy</a><a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Legal notice</a></nav><div data-en="Photos: Pexels" data-fr="Photos : Pexels">Photos: Pexels</div></footer><div id="veil" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><p id="fallback" data-en="Your browser cannot display this effect (WebGL unavailable)." data-fr="Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).">Your browser cannot display this effect (WebGL unavailable).</p><button id="toggle" type="button" aria-pressed="false">Pause</button><script>(function(){var btn=document.getElementById('langBtn'),toggle=document.getElementById('toggle'),saved=null;try{saved=localStorage.getItem('oxon-lang')}catch(e){}var lang=saved==='fr'?'fr':'en';function apply(next){lang=next==='fr'?'fr':'en';window.__oxonLang=lang;document.documentElement.lang=lang;document.title=lang==='fr'?'Pour les partenaires — OXON':'For partners — OXON';document.querySelectorAll('[data-en][data-fr]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});document.querySelectorAll('[data-en-html][data-fr-html]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+lang+'-html')});document.querySelectorAll('[data-en-aria][data-fr-aria]').forEach(function(el){el.setAttribute('aria-label',el.getAttribute('data-'+lang+'-aria'))});document.querySelectorAll('[data-en-alt][data-fr-alt]').forEach(function(el){el.alt=el.getAttribute('data-'+lang+'-alt')});document.querySelectorAll('[data-en-ph][data-fr-ph]').forEach(function(el){el.placeholder=el.getAttribute('data-'+lang+'-ph')});btn.querySelectorAll('[data-lang-label]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang-label')===lang)});btn.setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');if(toggle&&toggle.textContent!=='Pause')toggle.textContent=lang==='fr'?'Reprendre':'Resume';try{localStorage.setItem('oxon-lang',lang)}catch(e){}}btn.addEventListener('click',function(){apply(lang==='en'?'fr':'en')});apply(lang);})();</script><script>
+      (function () {
+        var canvas = document.getElementById('gl');
+        var button = document.getElementById('toggle');
+        var fallback = document.getElementById('fallback');
+
+        var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false })
+              || canvas.getContext('experimental-webgl');
+        if (!gl) {
+          fallback.style.display = 'flex';
+          button.style.display = 'none';
+          return;
+        }
+
+        var vertexSource = [
+          'attribute vec2 a_position;',
+          'void main() { gl_Position = vec4(a_position, 0.0, 1.0); }'
+        ].join('\n');
+
+        // Code de l'effet, inchangé. L'enrobage autour fournit iTime et
+        // iResolution, comme Shadertoy, et force l'alpha à 1 pour que le
+        // rendu soit celui affiché sur Shadertoy.
+        var fragmentSource = [
+          'precision highp float;',
+          'uniform float iTime;',
+          'uniform vec3 iResolution;',
+          '',
+          'void mainImage( out vec4 fragColor, in vec2 fragCoord )',
+          '{',
+          '    vec2 p = 5.*(( fragCoord.xy-.5* iResolution.xy )/iResolution.y)-.5 ;',
+          '    vec2 i = p;',
+          '\tfloat c = 0.0;',
+          '\tfloat r = length(p+vec2(sin(iTime),sin(iTime*.222+99.))*1.5);',
+          '\tfloat d = length(p);',
+          '\tfloat rot = d+iTime+p.x*.15; ',
+          '\tfor (float n = 0.0; n < 4.0; n++) {',
+          '\t\tp *= mat2(cos(rot-sin(iTime/4.)), sin(rot), -sin(cos(rot)-iTime), cos(rot))*-0.15;',
+          '\t\tfloat t = r-iTime/(n+1.5);',
+          '\t\ti -= p + vec2(cos(t - i.x-r) + sin(t + i.y),sin(t - i.y) + cos(t + i.x)+r);',
+          '\t\tc += 1.0/length(vec2((sin(i.x+t)/.15), (cos(i.y+t)/.15)));',
+          '\t}',
+          '\tc /= 4.0;',
+          '\tfragColor = vec4(vec3(c)*vec3(4.3, 3.4, 0.1)-0.35, .1);',
+          '}',
+          '',
+          'void main() {',
+          '  vec4 color;',
+          '  mainImage(color, gl_FragCoord.xy);',
+          '  gl_FragColor = vec4(color.rgb, 1.0);',
+          '}'
+        ].join('\n');
+
+        function compile(type, source) {
+          var shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            gl.deleteShader(shader);
+            return null;
+          }
+          return shader;
+        }
+
+        var vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
+        var fragmentShader = compile(gl.FRAGMENT_SHADER, fragmentSource);
+        if (!vertexShader || !fragmentShader) {
+          fallback.style.display = 'flex';
+          button.style.display = 'none';
+          return;
+        }
+
+        var program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          fallback.style.display = 'flex';
+          button.style.display = 'none';
+          return;
+        }
+        gl.useProgram(program);
+
+        var buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        var positionLocation = gl.getAttribLocation(program, 'a_position');
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        var timeLocation = gl.getUniformLocation(program, 'iTime');
+        var resolutionLocation = gl.getUniformLocation(program, 'iResolution');
+
+        // Résolution adaptative : pleine qualité d'abord, on baisse si
+        // l'appareil peine, pour garder l'animation fluide.
+        var scales = [1, 0.75, 0.5, 0.35];
+        var scaleIndex = 0;
+
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2) * scales[scaleIndex];
+          var width = Math.max(1, Math.round(window.innerWidth * dpr));
+          var height = Math.max(1, Math.round(window.innerHeight * dpr));
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+            gl.viewport(0, 0, width, height);
+          }
+        }
+        window.addEventListener('resize', function () { resize(); draw(elapsed); });
+
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var running = !reducedMotion;
+        var elapsed = reducedMotion ? 12 : 0; // belle image fixe si mouvement réduit
+        var lastTimestamp = null;
+        var slowFrames = 0;
+        var rafId = null;
+
+        function draw(time) {
+          resize();
+          gl.uniform1f(timeLocation, time);
+          gl.uniform3f(resolutionLocation, canvas.width, canvas.height, 1);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+
+        function frame(timestamp) {
+          if (!running) { rafId = null; return; }
+          if (lastTimestamp !== null) {
+            var delta = (timestamp - lastTimestamp) / 1000;
+            elapsed += delta;
+            // Cadence faible soutenue : on baisse la résolution d'un cran.
+            if (delta > 1 / 40 && scaleIndex < scales.length - 1) {
+              slowFrames++;
+              if (slowFrames >= 45) {
+                scaleIndex++;
+                slowFrames = 0;
+                resize();
+              }
+            } else if (delta <= 1 / 50) {
+              slowFrames = 0;
+            }
+          }
+          lastTimestamp = timestamp;
+          draw(elapsed);
+          rafId = requestAnimationFrame(frame);
+        }
+
+        function setRunning(next) {
+          running = next;
+          button.textContent = running ? 'Pause' : (window.__oxonLang === 'fr' ? 'Reprendre' : 'Resume');
+          button.setAttribute('aria-pressed', running ? 'false' : 'true');
+          if (running) {
+            lastTimestamp = null;
+            if (rafId === null) rafId = requestAnimationFrame(frame);
+          }
+        }
+
+        button.addEventListener('click', function () { setRunning(!running); });
+
+        resize();
+        draw(elapsed);
+        setRunning(running);
+      })();
+    </script></body></html>
