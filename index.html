@@ -87,10 +87,11 @@
         position: fixed; inset: 0; z-index: 10;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 22px;
+        --bloc: min(440px, calc(100vw - 48px));
         pointer-events: none; padding: 76px 16px 24px;
       }
       #bigLogo {
-        display: block; width: min(380px, 74vw); height: auto;
+        display: block; width: var(--bloc); height: auto;
       }
       .rule {
         width: 64px; height: 1px; border: 0; margin: 0;
@@ -99,14 +100,14 @@
       #centerMenu nav {
         display: flex; flex-direction: column; gap: 10px;
         align-items: stretch; justify-content: center;
-        width: min(360px, calc(100vw - 48px));
+        width: var(--bloc);
         pointer-events: auto;
       }
       #centerMenu nav a {
         display: flex; align-items: center; justify-content: center;
-        min-height: 52px; padding: 14px 18px;
+        min-height: 60px; padding: 16px 20px;
         color: rgba(255, 255, 255, 0.88);
-        font-size: 13px; font-weight: 500;
+        font-size: 15px; font-weight: 500;
         letter-spacing: 0.18em; text-transform: uppercase;
         text-align: center; text-decoration: none; white-space: nowrap;
         border: 1px solid rgba(255, 255, 255, 0.28);
@@ -127,16 +128,13 @@
       @media (max-width: 640px) {
         #topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
         #topbar .brand img { height: 22px; }
-        #centerMenu { padding: 68px 20px 20px; gap: 18px; }
-        #bigLogo { width: min(300px, 76vw); }
-        #centerMenu nav { width: min(360px, calc(100vw - 40px)); }
-        #centerMenu nav a { min-height: 50px; font-size: 12px; letter-spacing: 0.14em; }
+        #centerMenu { padding: 68px 20px 20px; gap: 18px; --bloc: min(420px, calc(100vw - 40px)); }
+        #centerMenu nav a { min-height: 56px; font-size: 13px; letter-spacing: 0.14em; }
       }
       @media (max-height: 700px) {
-        #centerMenu { gap: 14px; padding-top: 60px; }
-        #bigLogo { width: min(240px, 64vw); }
+        #centerMenu { gap: 14px; padding-top: 60px; --bloc: min(320px, 72vw); }
         #centerMenu nav { gap: 8px; }
-        #centerMenu nav a { min-height: 44px; padding: 10px 14px; }
+        #centerMenu nav a { min-height: 48px; padding: 12px 14px; }
       }
     </style>
   </head>
