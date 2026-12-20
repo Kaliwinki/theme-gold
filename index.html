@@ -1,12 +1,4 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>OXON</title>
-    <style>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="color-scheme" content="dark" /><meta name="description" content="OXON is an external sales force working on contract for partner companies, securing contracts, subscriptions and sign-ups on their behalf." /><meta property="og:title" content="OXON — External Sales Force" /><meta property="og:description" content="OXON is an external sales force working on contract for partner companies, securing contracts, subscriptions and sign-ups on their behalf." /><meta property="og:type" content="website" /><meta property="og:image" content="https://kaliwinki.github.io/theme-gold/logo-oxon-banniere.png" /><meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" /><title>OXON — External Sales Force</title><style>
       * { box-sizing: border-box; }
       html, body { height: 100%; }
       body {
@@ -81,10 +73,10 @@
       #topbar .brand { display: inline-flex; align-items: center; text-decoration: none; }
       #langBtn {
         display: inline-flex; align-items: center; gap: 6px;
-        min-height: 32px; padding: 6px 12px;
+        min-height: 44px; padding: 10px 14px;
         border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2px;
         background: rgba(0, 0, 0, 0.45);
-        color: rgba(255, 255, 255, 0.55);
+        color: rgba(255, 255, 255, 0.78);
         font: inherit; font-size: 12px; font-weight: 500;
         letter-spacing: 0.14em; text-transform: uppercase;
         cursor: pointer;
@@ -125,7 +117,7 @@
         color: rgba(255, 255, 255, 0.88);
         font-size: 15px; font-weight: 500;
         letter-spacing: 0.18em; text-transform: uppercase;
-        text-align: center; text-decoration: none; white-space: nowrap;
+        text-align: center; text-decoration: none; white-space: normal; overflow-wrap: anywhere;
         border: 1px solid rgba(255, 255, 255, 0.28);
         border-radius: 2px;
         background: rgba(0, 0, 0, 0.45);
@@ -152,62 +144,42 @@
         #centerMenu nav { gap: 8px; }
         #centerMenu nav a { min-height: 48px; padding: 12px 14px; }
       }
-    </style>
-  </head>
-  <body>
-    <header id="topbar">
-      <a class="brand" href="#" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a>
-      <button id="langBtn" type="button" aria-label="Switch to French / Passer en français"><span data-lang-label="en" class="active">EN</span><span class="sep" aria-hidden="true">|</span><span data-lang-label="fr">FR</span></button>
-    </header>
-    <div id="centerMenu">
-      <img id="bigLogo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" />
-      <hr class="rule" aria-hidden="true" />
-      <nav>
-        <a href="#" data-en="Home" data-fr="Accueil">Home</a>
-        <a href="#" data-en="Menu" data-fr="Menu">Menu</a>
-        <a href="#" data-en="Apply for a job" data-fr="Postuler pour un emploi">Apply for a job</a>
-        <a href="about.html" data-en="About us" data-fr="À propos de nous">About us</a>
-        <a class="cta" href="#" data-en="Join us" data-fr="Nous rejoindre">Join us</a>
-      </nav>
-    </div>
-    <div id="veil" aria-hidden="true"></div>
-    <canvas id="gl" aria-label="Animated golden swirl effect in full screen" data-en-aria="Animated golden swirl effect in full screen" data-fr-aria="Effet doré tourbillonnant animé en plein écran"></canvas>
-    <p id="fallback" data-en="Your browser cannot display this effect (WebGL unavailable)." data-fr="Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).">Your browser cannot display this effect (WebGL unavailable).</p>
-    <button id="toggle" type="button" aria-pressed="false">Pause</button>
-
-    <script>
-      (function () {
-        var btn = document.getElementById('langBtn');
-        var toggle = document.getElementById('toggle');
-        var saved = null;
-        try { saved = localStorage.getItem('oxon-lang'); } catch (e) {}
-        var lang = saved === 'fr' ? 'fr' : 'en';
-
-        function apply(next) {
-          lang = next === 'fr' ? 'fr' : 'en';
-          window.__oxonLang = lang;
-          document.documentElement.lang = lang;
-          document.querySelectorAll('[data-en][data-fr]').forEach(function (el) {
-            el.textContent = el.getAttribute('data-' + lang);
-          });
-          document.querySelectorAll('[data-en-aria][data-fr-aria]').forEach(function (el) {
-            el.setAttribute('aria-label', el.getAttribute('data-' + lang + '-aria'));
-          });
-          btn.querySelectorAll('[data-lang-label]').forEach(function (el) {
-            el.classList.toggle('active', el.getAttribute('data-lang-label') === lang);
-          });
-          btn.setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
-          if (toggle && toggle.textContent !== 'Pause') {
-            toggle.textContent = lang === 'fr' ? 'Reprendre' : 'Resume';
-          }
-          try { localStorage.setItem('oxon-lang', lang); } catch (e) {}
-        }
-
-        btn.addEventListener('click', function () { apply(lang === 'en' ? 'fr' : 'en'); });
-        apply(lang);
-      })();
-    </script>
-    <script>
+    
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tagline{margin:0;color:rgba(255,255,255,.92);font-size:15px;letter-spacing:.16em;text-transform:uppercase;text-align:center;line-height:1.6;max-width:var(--bloc)}
+footer.site{position:relative;z-index:10;text-align:center;padding:28px 18px 84px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.9}
+footer.site a{color:rgba(255,255,255,.88);text-decoration:none;margin:0 8px}
+footer.site a:hover,footer.site a:focus-visible{color:#e6c98c;outline:1px solid rgba(216,178,106,.8);outline-offset:3px}
+footer.home{position:fixed;left:0;right:110px;bottom:0;z-index:15;padding:10px 14px;text-align:center}
+#topRight{display:flex;align-items:center;gap:10px}
+#backBtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:2px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.88);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+#backBtn:hover,#backBtn:focus-visible{border-color:rgba(216,178,106,.85);color:#fff;outline:2px solid rgba(216,178,106,.7);outline-offset:2px}
+main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:110px 22px 30px;color:rgba(255,255,255,.92)}
+main .logo{display:block;width:min(360px,80vw);height:auto;margin:0 auto 22px}
+main h1{text-align:center;font-size:30px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:#fff;line-height:1.35}
+main .rule{margin:0 auto 34px}
+main h2{font-size:17px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e6c98c;margin:38px 0 6px;line-height:1.5}
+main h2+.rule{width:44px;margin:0 0 16px;background:linear-gradient(90deg,rgba(216,178,106,.9),transparent)}
+main h3{color:#fff;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px}
+main p,main li{font-size:17px;line-height:1.75;color:rgba(255,255,255,.9)}
+main p{margin:0 0 16px}
+main figure{margin:0 0 30px}main figure img{display:block;width:100%;height:auto;border:1px solid rgba(216,178,106,.45);border-radius:2px}
+main figcaption{margin-top:10px;text-align:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+main ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+main ul.cards li{border:1px solid rgba(255,255,255,.2);border-radius:2px;background:rgba(0,0,0,.5);padding:16px 18px;font-size:15.5px;line-height:1.6}
+main ul.cards strong{display:block;color:#fff;font-weight:600;letter-spacing:.05em;margin-bottom:4px}
+main ol.steps{margin:0;padding-left:24px}main ol.steps li{margin-bottom:12px}
+main .cta{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:36px;padding:16px 20px;color:#e6c98c;font-size:15px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(216,178,106,.55);border-radius:2px;background:rgba(0,0,0,.5);text-align:center}
+main .cta:hover,main .cta:focus-visible{color:#fff;border-color:rgba(216,178,106,.9);background:rgba(216,178,106,.08);outline:2px solid rgba(216,178,106,.7);outline-offset:2px}
+form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:7px;color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:16px;text-transform:none;letter-spacing:normal}
+textarea{min-height:120px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid rgba(216,178,106,.85);outline-offset:1px}
+button.submit{min-height:56px;border:1px solid rgba(216,178,106,.65);background:rgba(216,178,106,.1);color:#e6c98c;font:inherit;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.notice{border:1px solid rgba(216,178,106,.45);background:rgba(0,0,0,.55);padding:16px 18px}
+#prepared{display:none;margin-top:18px}#prepared textarea{min-height:180px}
+@media(max-width:640px){main{padding:96px 20px 24px}main h1{font-size:23px}main p,main li{font-size:16px}main ul.cards{grid-template-columns:1fr}#backBtn{padding:10px 8px;letter-spacing:.06em}footer.home{right:0;padding-bottom:64px}}
+@media(max-height:760px){#centerMenu{gap:12px;padding-top:64px;padding-bottom:58px}#centerMenu nav a{min-height:48px;padding:10px 14px}#tagline{font-size:12px}}
+</style></head><body><header id="topbar"><a class="brand" href="index.html" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a><div id="topRight"><button id="langBtn" type="button" aria-label="Switch to French / Passer en français"><span data-lang-label="en" class="active">EN</span><span class="sep" aria-hidden="true">|</span><span data-lang-label="fr">FR</span></button></div></header><div id="centerMenu"><h1 class="sr-only" data-en="OXON — External sales force for partner companies" data-fr="OXON — Force de vente externe pour compagnies partenaires">OXON — External sales force for partner companies</h1><img id="bigLogo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" /><p id="tagline" data-en="External sales force for partner companies" data-fr="Force de vente externe pour compagnies partenaires">External sales force for partner companies</p><hr class="rule" aria-hidden="true" /><nav aria-label="Main"><a href="services.html" data-en="Our services" data-fr="Nos services">Our services</a><a href="partners.html" data-en="For partners" data-fr="Pour les partenaires">For partners</a><a href="apply.html" data-en="Apply for a job" data-fr="Postuler pour un emploi">Apply for a job</a><a href="about.html" data-en="About us" data-fr="À propos de nous">About us</a><a class="cta" href="contact.html">Contact</a></nav></div><footer class="site home"><div>© 2026 OXON</div><nav aria-label="Footer"><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a><a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Privacy</a><a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Legal notice</a></nav><div data-en="Photos: Pexels" data-fr="Photos : Pexels">Photos: Pexels</div></footer><div id="veil" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><p id="fallback" data-en="Your browser cannot display this effect (WebGL unavailable)." data-fr="Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).">Your browser cannot display this effect (WebGL unavailable).</p><button id="toggle" type="button" aria-pressed="false">Pause</button><script>(function(){var btn=document.getElementById('langBtn'),toggle=document.getElementById('toggle'),saved=null;try{saved=localStorage.getItem('oxon-lang')}catch(e){}var lang=saved==='fr'?'fr':'en';function apply(next){lang=next==='fr'?'fr':'en';window.__oxonLang=lang;document.documentElement.lang=lang;document.title=lang==='fr'?'OXON — Force de vente externe':'OXON — External Sales Force';document.querySelectorAll('[data-en][data-fr]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});document.querySelectorAll('[data-en-html][data-fr-html]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+lang+'-html')});document.querySelectorAll('[data-en-aria][data-fr-aria]').forEach(function(el){el.setAttribute('aria-label',el.getAttribute('data-'+lang+'-aria'))});document.querySelectorAll('[data-en-alt][data-fr-alt]').forEach(function(el){el.alt=el.getAttribute('data-'+lang+'-alt')});document.querySelectorAll('[data-en-ph][data-fr-ph]').forEach(function(el){el.placeholder=el.getAttribute('data-'+lang+'-ph')});btn.querySelectorAll('[data-lang-label]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang-label')===lang)});btn.setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');if(toggle&&toggle.textContent!=='Pause')toggle.textContent=lang==='fr'?'Reprendre':'Resume';try{localStorage.setItem('oxon-lang',lang)}catch(e){}}btn.addEventListener('click',function(){apply(lang==='en'?'fr':'en')});apply(lang);})();</script><script>
       (function () {
         var canvas = document.getElementById('gl');
         var button = document.getElementById('toggle');
@@ -368,6 +340,4 @@
         draw(elapsed);
         setRunning(running);
       })();
-    </script>
-  </body>
-</html>
+    </script></body></html>
