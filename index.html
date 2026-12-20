@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Gold</title>
+    <title>OXON</title>
     <style>
       * { box-sizing: border-box; }
       html, body { height: 100%; }
@@ -66,9 +66,10 @@
         border-bottom: 1px solid rgba(255, 210, 120, 0.18);
         backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       }
-      #topbar .brand {
-        color: #ffd98a; font-size: 17px; font-weight: 700; letter-spacing: 0.14em;
-        text-transform: uppercase; text-decoration: none; white-space: nowrap;
+      #topbar .brand { display: inline-flex; align-items: center; text-decoration: none; }
+      #topbar .brand img {
+        display: block; height: 30px; width: auto;
+        mix-blend-mode: screen;
       }
       #centerMenu {
         position: fixed; inset: 0; z-index: 10;
@@ -98,7 +99,7 @@
       #centerMenu nav a.cta { color: #ffd98a; }
       @media (max-width: 640px) {
         #topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
-        #topbar .brand { font-size: 15px; }
+        #topbar .brand img { height: 26px; }
         #centerMenu { padding: 20px; }
         #centerMenu nav { gap: 16px; width: min(440px, calc(100vw - 40px)); }
         #centerMenu nav a { min-height: 76px; padding: 18px 12px; font-size: clamp(22px, 6.8vw, 30px); }
@@ -111,7 +112,7 @@
   </head>
   <body>
     <header id="topbar">
-      <a class="brand" href="#">Gold</a>
+      <a class="brand" href="#" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a>
     </header>
     <div id="centerMenu">
       <nav>
