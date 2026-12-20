@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -79,6 +79,22 @@
         backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       }
       #topbar .brand { display: inline-flex; align-items: center; text-decoration: none; }
+      #langBtn {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 32px; padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2px;
+        background: rgba(0, 0, 0, 0.45);
+        color: rgba(255, 255, 255, 0.55);
+        font: inherit; font-size: 12px; font-weight: 500;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      #langBtn:hover, #langBtn:focus-visible {
+        border-color: rgba(216, 178, 106, 0.85); outline: none;
+      }
+      #langBtn .sep { color: rgba(255, 255, 255, 0.35); }
+      #langBtn .active { color: #e6c98c; }
       #topbar .brand img {
         display: block; height: 26px; width: auto;
         mix-blend-mode: screen;
@@ -141,23 +157,56 @@
   <body>
     <header id="topbar">
       <a class="brand" href="#" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a>
+      <button id="langBtn" type="button" aria-label="Switch to French / Passer en français"><span data-lang-label="en" class="active">EN</span><span class="sep" aria-hidden="true">|</span><span data-lang-label="fr">FR</span></button>
     </header>
     <div id="centerMenu">
       <img id="bigLogo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" />
       <hr class="rule" aria-hidden="true" />
       <nav>
-        <a href="#">Accueil</a>
-        <a href="#">Menu</a>
-        <a href="#">Postuler pour un emploi</a>
-        <a href="#">À propos de nous</a>
-        <a class="cta" href="#">Nous rejoindre</a>
+        <a href="#" data-en="Home" data-fr="Accueil">Home</a>
+        <a href="#" data-en="Menu" data-fr="Menu">Menu</a>
+        <a href="#" data-en="Apply for a job" data-fr="Postuler pour un emploi">Apply for a job</a>
+        <a href="#" data-en="About us" data-fr="À propos de nous">About us</a>
+        <a class="cta" href="#" data-en="Join us" data-fr="Nous rejoindre">Join us</a>
       </nav>
     </div>
     <div id="veil" aria-hidden="true"></div>
-    <canvas id="gl" aria-label="Effet doré tourbillonnant animé en plein écran"></canvas>
-    <p id="fallback">Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).</p>
+    <canvas id="gl" aria-label="Animated golden swirl effect in full screen" data-en-aria="Animated golden swirl effect in full screen" data-fr-aria="Effet doré tourbillonnant animé en plein écran"></canvas>
+    <p id="fallback" data-en="Your browser cannot display this effect (WebGL unavailable)." data-fr="Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).">Your browser cannot display this effect (WebGL unavailable).</p>
     <button id="toggle" type="button" aria-pressed="false">Pause</button>
 
+    <script>
+      (function () {
+        var btn = document.getElementById('langBtn');
+        var toggle = document.getElementById('toggle');
+        var saved = null;
+        try { saved = localStorage.getItem('oxon-lang'); } catch (e) {}
+        var lang = saved === 'fr' ? 'fr' : 'en';
+
+        function apply(next) {
+          lang = next === 'fr' ? 'fr' : 'en';
+          window.__oxonLang = lang;
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-en][data-fr]').forEach(function (el) {
+            el.textContent = el.getAttribute('data-' + lang);
+          });
+          document.querySelectorAll('[data-en-aria][data-fr-aria]').forEach(function (el) {
+            el.setAttribute('aria-label', el.getAttribute('data-' + lang + '-aria'));
+          });
+          btn.querySelectorAll('[data-lang-label]').forEach(function (el) {
+            el.classList.toggle('active', el.getAttribute('data-lang-label') === lang);
+          });
+          btn.setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
+          if (toggle && toggle.textContent !== 'Pause') {
+            toggle.textContent = lang === 'fr' ? 'Reprendre' : 'Resume';
+          }
+          try { localStorage.setItem('oxon-lang', lang); } catch (e) {}
+        }
+
+        btn.addEventListener('click', function () { apply(lang === 'en' ? 'fr' : 'en'); });
+        apply(lang);
+      })();
+    </script>
     <script>
       (function () {
         var canvas = document.getElementById('gl');
@@ -305,7 +354,7 @@
 
         function setRunning(next) {
           running = next;
-          button.textContent = running ? 'Pause' : 'Reprendre';
+          button.textContent = running ? 'Pause' : (window.__oxonLang === 'fr' ? 'Reprendre' : 'Resume');
           button.setAttribute('aria-pressed', running ? 'false' : 'true');
           if (running) {
             lastTimestamp = null;
