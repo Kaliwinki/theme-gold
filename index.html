@@ -70,21 +70,24 @@
         color: #ffd98a; font-size: 17px; font-weight: 700; letter-spacing: 0.14em;
         text-transform: uppercase; text-decoration: none; white-space: nowrap;
       }
-      #topbar nav { display: flex; gap: 22px; align-items: center; }
+      #topbar nav { display: flex; gap: 10px; align-items: center; }
       #topbar nav a {
         color: rgba(255, 240, 214, 0.92); font-size: 14.5px; font-weight: 500;
-        text-decoration: none; white-space: nowrap; padding: 6px 2px;
+        text-decoration: none; white-space: nowrap; padding: 7px 14px;
+        border-left: 1px solid rgba(255, 210, 120, 0.45);
+        border-right: 1px solid rgba(255, 210, 120, 0.45);
+        border-bottom: 1px solid rgba(255, 210, 120, 0.45);
+        border-top: none; border-radius: 0;
+        background: rgba(0, 0, 0, 0.25);
       }
       #topbar nav a:hover, #topbar nav a:focus-visible { color: #ffd98a; outline: none; }
-      #topbar nav a.cta {
-        border: 1px solid rgba(255, 210, 120, 0.55); border-radius: 999px; padding: 6px 14px;
-      }
+      #topbar nav a.cta { color: #ffd98a; }
       @media (max-width: 640px) {
         #topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
         #topbar .brand { font-size: 15px; }
-        #topbar nav { gap: 14px; }
+        #topbar nav { gap: 8px; }
         #topbar nav a { font-size: 13.5px; }
-        #topbar nav a.cta { padding: 5px 10px; }
+        #topbar nav a { padding: 6px 9px; }
       }
     </style>
   </head>
