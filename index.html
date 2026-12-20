@@ -70,8 +70,13 @@
         color: #ffd98a; font-size: 17px; font-weight: 700; letter-spacing: 0.14em;
         text-transform: uppercase; text-decoration: none; white-space: nowrap;
       }
-      #topbar nav { display: flex; gap: 10px; align-items: center; }
-      #topbar nav a {
+      #centerMenu {
+        position: fixed; inset: 0; z-index: 10;
+        display: flex; align-items: center; justify-content: center;
+        pointer-events: none; padding: 16px;
+      }
+      #centerMenu nav { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; pointer-events: auto; }
+      #centerMenu nav a {
         color: rgba(255, 240, 214, 0.92); font-size: 14.5px; font-weight: 500;
         text-decoration: none; white-space: nowrap; padding: 7px 14px;
         border-left: 1px solid rgba(255, 210, 120, 0.45);
@@ -80,26 +85,31 @@
         border-top: none; border-radius: 0;
         background: rgba(0, 0, 0, 0.25);
       }
-      #topbar nav a:hover, #topbar nav a:focus-visible { color: #ffd98a; outline: none; }
-      #topbar nav a.cta { color: #ffd98a; }
+      #centerMenu nav a:hover, #centerMenu nav a:focus-visible { color: #ffd98a; outline: none; }
+      #centerMenu nav a.cta { color: #ffd98a; }
       @media (max-width: 640px) {
         #topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
         #topbar .brand { font-size: 15px; }
         #topbar nav { gap: 8px; }
-        #topbar nav a { font-size: 13.5px; }
-        #topbar nav a { padding: 6px 9px; }
+        #centerMenu nav a { font-size: 13.5px; }
+        #centerMenu nav a { padding: 6px 9px; }
+      }
+      @media (max-width: 380px) {
+        #centerMenu nav { flex-direction: column; }
       }
     </style>
   </head>
   <body>
     <header id="topbar">
       <a class="brand" href="#">Gold</a>
+    </header>
+    <div id="centerMenu">
       <nav>
         <a href="#">Accueil</a>
         <a href="#">Menu</a>
         <a class="cta" href="#">Nous rejoindre</a>
       </nav>
-    </header>
+    </div>
     <canvas id="gl" aria-label="Effet doré tourbillonnant animé en plein écran"></canvas>
     <p id="fallback">Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).</p>
     <button id="toggle" type="button" aria-pressed="false">Pause</button>
