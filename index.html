@@ -73,18 +73,23 @@
       }
       #centerMenu {
         position: fixed; inset: 0; z-index: 10;
-        display: flex; align-items: center; justify-content: center;
-        pointer-events: none; padding: 16px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 28px;
+        pointer-events: none; padding: 76px 16px 16px;
+      }
+      #bigLogo {
+        display: block; width: min(520px, 82vw); height: auto;
+        filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.65));
       }
       #centerMenu nav {
-        display: flex; flex-direction: column; gap: 20px;
+        display: flex; flex-direction: column; gap: 16px;
         align-items: stretch; justify-content: center;
         width: min(440px, calc(100vw - 48px));
         pointer-events: auto;
       }
       #centerMenu nav a {
         display: flex; align-items: center; justify-content: center;
-        min-height: 84px; padding: 20px 18px;
+        min-height: 74px; padding: 18px;
         color: rgba(255, 240, 214, 0.95);
         font-size: clamp(26px, 6vw, 34px); font-weight: 600;
         letter-spacing: 0.02em; text-align: center;
@@ -100,13 +105,16 @@
       @media (max-width: 640px) {
         #topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
         #topbar .brand img { height: 26px; }
-        #centerMenu { padding: 20px; }
-        #centerMenu nav { gap: 16px; width: min(440px, calc(100vw - 40px)); }
-        #centerMenu nav a { min-height: 76px; padding: 18px 12px; font-size: clamp(22px, 6.8vw, 30px); }
+        #centerMenu { padding: 68px 20px 20px; gap: 20px; }
+        #bigLogo { width: min(340px, 80vw); }
+        #centerMenu nav { gap: 12px; width: min(440px, calc(100vw - 40px)); }
+        #centerMenu nav a { min-height: 64px; padding: 14px 12px; font-size: clamp(21px, 6.4vw, 28px); }
       }
-      @media (max-height: 560px) {
-        #centerMenu nav { gap: 12px; }
-        #centerMenu nav a { min-height: 60px; padding: 12px; font-size: 22px; }
+      @media (max-height: 700px) {
+        #centerMenu { gap: 14px; padding-top: 64px; }
+        #bigLogo { width: min(300px, 72vw); }
+        #centerMenu nav { gap: 10px; }
+        #centerMenu nav a { min-height: 54px; padding: 10px 12px; font-size: 21px; }
       }
     </style>
   </head>
@@ -115,6 +123,7 @@
       <a class="brand" href="#" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a>
     </header>
     <div id="centerMenu">
+      <img id="bigLogo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" />
       <nav>
         <a href="#">Accueil</a>
         <a href="#">Menu</a>
