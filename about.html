@@ -1,18 +1,10 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>About us — OXON</title>
-    <style>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="color-scheme" content="dark" /><meta name="description" content="About OXON, an external sales force working on contract for partner companies." /><meta property="og:title" content="About us — OXON" /><meta property="og:description" content="About OXON, an external sales force working on contract for partner companies." /><meta property="og:type" content="website" /><meta property="og:image" content="https://kaliwinki.github.io/theme-gold/logo-oxon-banniere.png" /><meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" /><title>About us — OXON</title><style>
       * { box-sizing: border-box; }
       html, body { height: 100%; }
       body {
         margin: 0;
         background: #000;
-        overflow-x: hidden;
+        overflow: hidden;
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
       canvas {
@@ -81,10 +73,10 @@
       #topbar .brand { display: inline-flex; align-items: center; text-decoration: none; }
       #langBtn {
         display: inline-flex; align-items: center; gap: 6px;
-        min-height: 32px; padding: 6px 12px;
+        min-height: 44px; padding: 10px 14px;
         border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2px;
         background: rgba(0, 0, 0, 0.45);
-        color: rgba(255, 255, 255, 0.55);
+        color: rgba(255, 255, 255, 0.78);
         font: inherit; font-size: 12px; font-weight: 500;
         letter-spacing: 0.14em; text-transform: uppercase;
         cursor: pointer;
@@ -125,7 +117,7 @@
         color: rgba(255, 255, 255, 0.88);
         font-size: 15px; font-weight: 500;
         letter-spacing: 0.18em; text-transform: uppercase;
-        text-align: center; text-decoration: none; white-space: nowrap;
+        text-align: center; text-decoration: none; white-space: normal; overflow-wrap: anywhere;
         border: 1px solid rgba(255, 255, 255, 0.28);
         border-radius: 2px;
         background: rgba(0, 0, 0, 0.45);
@@ -152,119 +144,65 @@
         #centerMenu nav { gap: 8px; }
         #centerMenu nav a { min-height: 48px; padding: 12px 14px; }
       }
-
-      #topRight { display:flex; align-items:center; gap:10px; }
-      #backBtn { display:inline-flex; align-items:center; min-height:32px; padding:6px 12px; border:1px solid rgba(255,255,255,.28); border-radius:2px; background:rgba(0,0,0,.45); color:rgba(255,255,255,.8); font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }
-      #backBtn:hover,#backBtn:focus-visible{border-color:rgba(216,178,106,.85);color:#fff;outline:none}
-      main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:110px 22px 90px;color:rgba(255,255,255,.9)}
-      main .logo{display:block;width:min(360px,80vw);height:auto;margin:0 auto 22px}
-      main h1{text-align:center;font-size:30px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;color:#fff}
-      main .rule{margin:0 auto 34px}
-      main h2{font-size:17px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#e6c98c;margin:38px 0 6px}
-      main h2 + .rule{width:44px;margin:0 0 16px;background:linear-gradient(90deg,rgba(216,178,106,.9),transparent)}
-      main p{font-size:17px;line-height:1.75;margin:0 0 16px;color:rgba(255,255,255,.88)}
-      main figure{margin:0 0 30px}
-      main figure img{display:block;width:100%;height:auto;border:1px solid rgba(216,178,106,.45);border-radius:2px}
-      main figcaption{margin-top:10px;text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-      main ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-      main li{border:1px solid rgba(255,255,255,.18);border-radius:2px;background:rgba(0,0,0,.45);padding:16px 18px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.86)}
-      main li strong{display:block;color:#fff;font-weight:600;letter-spacing:.06em;margin-bottom:4px}
-      @media(max-width:640px){main ul{grid-template-columns:1fr}}
-      main .cta{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:44px;padding:16px 20px;color:#e6c98c;font-size:15px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(216,178,106,.55);border-radius:2px;background:rgba(0,0,0,.45)}
-      main .cta:hover,main .cta:focus-visible{color:#fff;border-color:rgba(216,178,106,.9);background:rgba(216,178,106,.08);outline:none}
-      @media(max-width:640px){main{padding:92px 20px 84px}main h1{font-size:23px}main p{font-size:16px}#backBtn{padding:6px 9px;letter-spacing:.08em}}
-    </style>
-  </head>
-  <body>
-    <header id="topbar">
-      <a class="brand" href="index.html" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a>
-      <div id="topRight"><a id="backBtn" href="index.html" data-en="← Home" data-fr="← Accueil">← Home</a><button id="langBtn" type="button" aria-label="Switch to French / Passer en français"><span data-lang-label="en" class="active">EN</span><span class="sep" aria-hidden="true">|</span><span data-lang-label="fr">FR</span></button></div>
-    </header>
-<main>
-<img class="logo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" />
-<h1 data-en="About us" data-fr="À propos de nous">About us</h1>
-<hr class="rule" aria-hidden="true" />
-<figure><img src="equipe-oxon.jpg" alt="The OXON team at work" data-en-aria="The OXON team at work" data-fr-aria="L’équipe OXON au travail" width="1280" height="854" loading="lazy" /><figcaption data-en="The OXON team" data-fr="L’équipe OXON">The OXON team</figcaption></figure>
-<p data-en="OXON is a sales company. We resell training programs and subscriptions, we take on small advertising contracts, and we help our clients subscribe to insurance and similar services." data-fr="OXON est une entreprise de vente. Nous revendons des formations et des abonnements, nous réalisons de petits contrats publicitaires, et nous aidons nos clients à souscrire à des assurances et à des services du même genre.">OXON is a sales company. We resell training programs and subscriptions, we take on small advertising contracts, and we help our clients subscribe to insurance and similar services.</p>
-<p data-en="Our role is simple: present clear offers, explain them properly, and help each client choose what truly fits their needs." data-fr="Notre rôle est simple : présenter des offres claires, bien les expliquer et aider chaque client à choisir ce qui correspond vraiment à ses besoins.">Our role is simple: present clear offers, explain them properly, and help each client choose what truly fits their needs.</p>
-<h2 data-en="Our mission" data-fr="Notre mission">Our mission</h2>
-<hr class="rule" aria-hidden="true" />
-<p data-en="Our mission is to make everyday services easier to understand and easier to choose. Whether it is training, a subscription, insurance or a service for a business, we believe people deserve clear information and honest guidance before they commit." data-fr="Notre mission est de rendre les services du quotidien plus faciles à comprendre et plus faciles à choisir. Qu’il s’agisse d’une formation, d’un abonnement, d’une assurance ou d’un service pour une entreprise, nous croyons que les gens méritent une information claire et des conseils honnêtes avant de s’engager.">Our mission is to make everyday services easier to understand and easier to choose. Whether it is training, a subscription, insurance or a service for a business, we believe people deserve clear information and honest guidance before they commit.</p>
-<h2 data-en="What we do" data-fr="Ce que nous faisons">What we do</h2>
-<hr class="rule" aria-hidden="true" />
-<ul>
-<li data-en-html="&lt;strong&gt;Training programs&lt;/strong&gt;Training in different fields, for people who want to learn, improve their skills or move forward in their work." data-fr-html="&lt;strong&gt;Formations&lt;/strong&gt;Des formations dans différents domaines, pour apprendre, améliorer ses compétences ou avancer dans son travail."><strong>Training programs</strong>Training in different fields, for people who want to learn, improve their skills or move forward in their work.</li>
-<li data-en-html="&lt;strong&gt;Software subscriptions&lt;/strong&gt;Online tools, applications and cloud services, explained clearly before any decision." data-fr-html="&lt;strong&gt;Abonnements logiciels&lt;/strong&gt;Outils en ligne, applications et services cloud, expliqués clairement avant toute décision."><strong>Software subscriptions</strong>Online tools, applications and cloud services, explained clearly before any decision.</li>
-<li data-en-html="&lt;strong&gt;Telecom plans&lt;/strong&gt;Mobile, internet and television plans suited to each household’s needs." data-fr-html="&lt;strong&gt;Forfaits télécom&lt;/strong&gt;Forfaits mobile, internet et télévision adaptés aux besoins de chaque foyer."><strong>Telecom plans</strong>Mobile, internet and television plans suited to each household’s needs.</li>
-<li data-en-html="&lt;strong&gt;Home services&lt;/strong&gt;Home security, alarm systems and maintenance services for peace of mind at home." data-fr-html="&lt;strong&gt;Services à domicile&lt;/strong&gt;Sécurité maison, systèmes d’alarme et services d’entretien, pour la tranquillité à la maison."><strong>Home services</strong>Home security, alarm systems and maintenance services for peace of mind at home.</li>
-<li data-en-html="&lt;strong&gt;Loyalty programs&lt;/strong&gt;Membership cards and buying clubs that help clients save on what they already buy." data-fr-html="&lt;strong&gt;Programmes de fidélité&lt;/strong&gt;Cartes de membres et clubs d’achat qui aident les clients à économiser sur leurs achats habituels."><strong>Loyalty programs</strong>Membership cards and buying clubs that help clients save on what they already buy.</li>
-<li data-en-html="&lt;strong&gt;Business services&lt;/strong&gt;Small advertising contracts, local advertising, online visibility and social media support for businesses." data-fr-html="&lt;strong&gt;Services aux entreprises&lt;/strong&gt;Petits contrats publicitaires, publicité locale, visibilité en ligne et aide avec les réseaux sociaux pour les entreprises."><strong>Business services</strong>Small advertising contracts, local advertising, online visibility and social media support for businesses.</li>
-<li data-en-html="&lt;strong&gt;Energy&lt;/strong&gt;Electricity or gas plans, where available and permitted." data-fr-html="&lt;strong&gt;Énergie&lt;/strong&gt;Forfaits d’électricité ou de gaz, là où c’est offert et permis."><strong>Energy</strong>Electricity or gas plans, where available and permitted.</li>
-<li data-en-html="&lt;strong&gt;Extended warranties&lt;/strong&gt;Protection plans for appliances and equipment, with the conditions explained up front." data-fr-html="&lt;strong&gt;Garanties prolongées&lt;/strong&gt;Protections pour appareils et équipements, avec des conditions expliquées dès le départ."><strong>Extended warranties</strong>Protection plans for appliances and equipment, with the conditions explained up front.</li>
-<li data-en-html="&lt;strong&gt;Insurance&lt;/strong&gt;We help clients subscribe to insurance coverage suited to their situation." data-fr-html="&lt;strong&gt;Assurances&lt;/strong&gt;Nous aidons nos clients à souscrire à des assurances adaptées à leur situation."><strong>Insurance</strong>We help clients subscribe to insurance coverage suited to their situation.</li>
-<li data-en-html="&lt;strong&gt;Simple financial services&lt;/strong&gt;Prepaid cards and basic accounts, where available and permitted." data-fr-html="&lt;strong&gt;Services financiers simples&lt;/strong&gt;Cartes prépayées et comptes de base, là où c’est offert et permis."><strong>Simple financial services</strong>Prepaid cards and basic accounts, where available and permitted.</li>
-</ul>
-<h2 data-en="Our approach and values" data-fr="Notre approche et nos valeurs">Our approach and values</h2>
-<hr class="rule" aria-hidden="true" />
-<p data-en="Transparency, guidance and service guide everything we do." data-fr="La transparence, l’accompagnement et le service guident tout ce que nous faisons.">Transparency, guidance and service guide everything we do.</p>
-<figure><img src="conseillere-oxon.jpg" alt="An OXON advisor with a client" data-en-aria="An OXON advisor with a client" data-fr-aria="Une conseillère OXON avec un client" width="933" height="750" loading="lazy" /><figcaption data-en="Guidance, person to person" data-fr="Un accompagnement, de personne à personne">Guidance, person to person</figcaption></figure>
-<p data-en="We take the time to listen first. Before proposing anything, we want to understand the client’s situation, budget and goals." data-fr="Nous prenons d’abord le temps d’écouter. Avant de proposer quoi que ce soit, nous voulons comprendre la situation, le budget et les objectifs du client.">We take the time to listen first. Before proposing anything, we want to understand the client’s situation, budget and goals.</p>
-<p data-en="We explain every offer in plain language: what is included, what it costs, and what the conditions are. No pressure and no surprises." data-fr="Nous expliquons chaque offre en langage simple : ce qui est inclus, combien ça coûte et quelles sont les conditions. Sans pression et sans surprises.">We explain every offer in plain language: what is included, what it costs, and what the conditions are. No pressure and no surprises.</p>
-<p data-en="And we stay available after the sale. A client who has a question should always be able to reach someone who can answer." data-fr="Et nous restons disponibles après la vente. Un client qui a une question doit toujours pouvoir joindre quelqu’un capable de lui répondre.">And we stay available after the sale. A client who has a question should always be able to reach someone who can answer.</p>
-<h2 data-en="Why choose us" data-fr="Pourquoi nous choisir">Why choose us</h2>
-<hr class="rule" aria-hidden="true" />
-<p data-en="One point of contact for many everyday needs, instead of dealing with a different company every time." data-fr="Un seul point de contact pour plusieurs besoins du quotidien, au lieu de traiter avec une entreprise différente chaque fois.">One point of contact for many everyday needs, instead of dealing with a different company every time.</p>
-<p data-en="Clear explanations, in plain language, with the conditions stated before any decision." data-fr="Des explications claires, en langage simple, avec des conditions énoncées avant toute décision.">Clear explanations, in plain language, with the conditions stated before any decision.</p>
-<p data-en="A serious, respectful approach: we listen first, we propose what fits, and we remain available after the sale." data-fr="Une approche sérieuse et respectueuse : nous écoutons d’abord, nous proposons ce qui convient, et nous restons disponibles après la vente.">A serious, respectful approach: we listen first, we propose what fits, and we remain available after the sale.</p>
-<h2 data-en="Work with us" data-fr="Travailler avec nous">Work with us</h2>
-<hr class="rule" aria-hidden="true" />
-<p data-en="OXON is also a team. We are looking for serious, motivated people who enjoy talking with clients and who want to build a real career in sales." data-fr="OXON, c’est aussi une équipe. Nous cherchons des personnes sérieuses et motivées, qui aiment parler avec les clients et qui veulent bâtir une vraie carrière dans la vente.">OXON is also a team. We are looking for serious, motivated people who enjoy talking with clients and who want to build a real career in sales.</p>
-<p data-en="If that sounds like you, we would be glad to meet you." data-fr="Si ça vous ressemble, nous serons heureux de vous rencontrer.">If that sounds like you, we would be glad to meet you.</p>
-<a class="cta" href="index.html" data-en="Join us" data-fr="Nous rejoindre">Join us</a>
-<p style="text-align:center;font-size:12px;color:rgba(255,255,255,.45);margin-top:36px">Photos : Pexels</p>
-</main>
-    <div id="veil" aria-hidden="true"></div>
-    <canvas id="gl" aria-label="Animated golden swirl effect in full screen" data-en-aria="Animated golden swirl effect in full screen" data-fr-aria="Effet doré tourbillonnant animé en plein écran"></canvas>
-    <p id="fallback" data-en="Your browser cannot display this effect (WebGL unavailable)." data-fr="Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).">Your browser cannot display this effect (WebGL unavailable).</p>
-    <button id="toggle" type="button" aria-pressed="false">Pause</button>
-
-    <script>
-      (function () {
-        var btn = document.getElementById('langBtn');
-        var toggle = document.getElementById('toggle');
-        var saved = null;
-        try { saved = localStorage.getItem('oxon-lang'); } catch (e) {}
-        var lang = saved === 'fr' ? 'fr' : 'en';
-
-        function apply(next) {
-          lang = next === 'fr' ? 'fr' : 'en';
-          window.__oxonLang = lang;
-          document.documentElement.lang = lang;
-          document.title = lang === 'fr' ? 'À propos de nous — OXON' : 'About us — OXON';
-          document.querySelectorAll('[data-en][data-fr]').forEach(function (el) {
-            el.textContent = el.getAttribute('data-' + lang);
-          });
-          document.querySelectorAll('[data-en-html][data-fr-html]').forEach(function (el) {
-            el.innerHTML = el.getAttribute('data-' + lang + '-html');
-          });
-          document.querySelectorAll('[data-en-aria][data-fr-aria]').forEach(function (el) {
-            el.setAttribute('aria-label', el.getAttribute('data-' + lang + '-aria'));
-          });
-          btn.querySelectorAll('[data-lang-label]').forEach(function (el) {
-            el.classList.toggle('active', el.getAttribute('data-lang-label') === lang);
-          });
-          btn.setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
-          if (toggle && toggle.textContent !== 'Pause') {
-            toggle.textContent = lang === 'fr' ? 'Reprendre' : 'Resume';
-          }
-          try { localStorage.setItem('oxon-lang', lang); } catch (e) {}
-        }
-
-        btn.addEventListener('click', function () { apply(lang === 'en' ? 'fr' : 'en'); });
-        apply(lang);
-      })();
-    </script>
-    <script>
+    
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tagline{margin:0;color:rgba(255,255,255,.92);font-size:15px;letter-spacing:.16em;text-transform:uppercase;text-align:center;line-height:1.6;max-width:var(--bloc)}
+footer.site{position:relative;z-index:10;text-align:center;padding:28px 18px 84px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.9}
+footer.site a{color:rgba(255,255,255,.88);text-decoration:none;margin:0 8px}
+footer.site a:hover,footer.site a:focus-visible{color:#e6c98c;outline:1px solid rgba(216,178,106,.8);outline-offset:3px}
+footer.home{position:fixed;left:0;right:110px;bottom:0;z-index:15;padding:10px 14px;text-align:center}
+#topRight{display:flex;align-items:center;gap:10px}
+#backBtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:2px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.88);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+#backBtn:hover,#backBtn:focus-visible{border-color:rgba(216,178,106,.85);color:#fff;outline:2px solid rgba(216,178,106,.7);outline-offset:2px}
+main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:110px 22px 30px;color:rgba(255,255,255,.92)}
+main .logo{display:block;width:min(360px,80vw);height:auto;margin:0 auto 22px}
+main h1{text-align:center;font-size:30px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:#fff;line-height:1.35}
+main .rule{margin:0 auto 34px}
+main h2{font-size:17px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e6c98c;margin:38px 0 6px;line-height:1.5}
+main h2+.rule{width:44px;margin:0 0 16px;background:linear-gradient(90deg,rgba(216,178,106,.9),transparent)}
+main h3{color:#fff;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px}
+main p,main li{font-size:17px;line-height:1.75;color:rgba(255,255,255,.9)}
+main p{margin:0 0 16px}
+main figure{margin:0 0 30px}main figure img{display:block;width:100%;height:auto;border:1px solid rgba(216,178,106,.45);border-radius:2px}
+main figcaption{margin-top:10px;text-align:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+main ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+main ul.cards li{border:1px solid rgba(255,255,255,.2);border-radius:2px;background:rgba(0,0,0,.5);padding:16px 18px;font-size:15.5px;line-height:1.6}
+main ul.cards strong{display:block;color:#fff;font-weight:600;letter-spacing:.05em;margin-bottom:4px}
+main ol.steps{margin:0;padding-left:24px}main ol.steps li{margin-bottom:12px}
+main .cta{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:36px;padding:16px 20px;color:#e6c98c;font-size:15px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(216,178,106,.55);border-radius:2px;background:rgba(0,0,0,.5);text-align:center}
+main .cta:hover,main .cta:focus-visible{color:#fff;border-color:rgba(216,178,106,.9);background:rgba(216,178,106,.08);outline:2px solid rgba(216,178,106,.7);outline-offset:2px}
+form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:7px;color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:16px;text-transform:none;letter-spacing:normal}
+textarea{min-height:120px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid rgba(216,178,106,.85);outline-offset:1px}
+button.submit{min-height:56px;border:1px solid rgba(216,178,106,.65);background:rgba(216,178,106,.1);color:#e6c98c;font:inherit;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.notice{border:1px solid rgba(216,178,106,.45);background:rgba(0,0,0,.55);padding:16px 18px}
+#prepared{display:none;margin-top:18px}#prepared textarea{min-height:180px}
+@media(max-width:640px){main{padding:96px 20px 24px}main h1{font-size:23px}main p,main li{font-size:16px}main ul.cards{grid-template-columns:1fr}#backBtn{padding:10px 8px;letter-spacing:.06em}footer.home{right:0;padding-bottom:64px}}
+@media(max-height:760px){#centerMenu{gap:12px;padding-top:64px;padding-bottom:58px}#centerMenu nav a{min-height:48px;padding:10px 14px}#tagline{font-size:12px}}
+</style></head><body><header id="topbar"><a class="brand" href="index.html" aria-label="OXON"><img src="logo-oxon.png" alt="OXON" width="800" height="203" /></a><div id="topRight"><a id="backBtn" href="index.html" data-en="← Home" data-fr="← Accueil">← Home</a><button id="langBtn" type="button" aria-label="Switch to French / Passer en français"><span data-lang-label="en" class="active">EN</span><span class="sep" aria-hidden="true">|</span><span data-lang-label="fr">FR</span></button></div></header><main><img class="logo" src="logo-oxon-transparent.png" alt="OXON" width="1293" height="334" /><h1 data-en="About us" data-fr="À propos de nous">About us</h1><hr class="rule" aria-hidden="true" />
+<figure><img src="equipe-oxon.jpg" alt="Professionals in a business meeting" data-en-alt="Professionals in a business meeting" data-fr-alt="Professionnels en réunion d'affaires" width="1260" height="840" /><figcaption data-en="Sales, done seriously" data-fr="La vente, faite sérieusement">Sales, done seriously</figcaption></figure>
+<p data-en="OXON is an external sales force. We work on contract for other companies: we represent partner companies, present their offers to clients, and secure contracts, subscriptions and sign-ups on their behalf." data-fr="OXON est une force de vente externe. Nous travaillons en sous-traitance pour d&#x27;autres compagnies : nous représentons des compagnies partenaires, nous présentons leurs offres aux clients et nous allons chercher pour elles des contrats, des abonnements et des souscriptions.">OXON is an external sales force. We work on contract for other companies: we represent partner companies, present their offers to clients, and secure contracts, subscriptions and sign-ups on their behalf.</p>
+<p data-en="The service itself is provided by the partner company. Our role is the sale: clear explanations, honest guidance, and help for each client to choose what truly fits their needs." data-fr="Le service lui-même est fourni par la compagnie partenaire. Notre rôle, c&#x27;est la vente : des explications claires, des conseils honnêtes et un accompagnement pour que chaque client choisisse ce qui correspond vraiment à ses besoins.">The service itself is provided by the partner company. Our role is the sale: clear explanations, honest guidance, and help for each client to choose what truly fits their needs.</p>
+<h2 data-en="Our mission" data-fr="Notre mission">Our mission</h2><hr class="rule" aria-hidden="true" />
+<p data-en="Our mission is to make everyday services easier to understand and easier to choose, and to help partner companies grow through serious, respectful sales." data-fr="Notre mission est de rendre les services du quotidien plus faciles à comprendre et plus faciles à choisir, et d&#x27;aider les compagnies partenaires à grandir grâce à une vente sérieuse et respectueuse.">Our mission is to make everyday services easier to understand and easier to choose, and to help partner companies grow through serious, respectful sales.</p>
+<h2 data-en="What we sell for our partners" data-fr="Ce que nous vendons pour nos partenaires">What we sell for our partners</h2><hr class="rule" aria-hidden="true" />
+<ul class="cards"><li data-en-html="&lt;strong&gt;Consumer subscriptions and services&lt;/strong&gt;Training programs, software subscriptions, telecom plans, home services, loyalty programs, energy and extended warranties." data-fr-html="&lt;strong&gt;Abonnements et services aux consommateurs&lt;/strong&gt;Formations, abonnements logiciels, forfaits télécom, services à domicile, programmes de fidélité, énergie et garanties prolongées."><strong>Consumer subscriptions and services</strong>Training programs, software subscriptions, telecom plans, home services, loyalty programs, energy and extended warranties.</li><li data-en-html="&lt;strong&gt;Business services&lt;/strong&gt;Small advertising contracts, local advertising, online visibility and social media support." data-fr-html="&lt;strong&gt;Services aux entreprises&lt;/strong&gt;Petits contrats publicitaires, publicité locale, visibilité en ligne et aide avec les réseaux sociaux."><strong>Business services</strong>Small advertising contracts, local advertising, online visibility and social media support.</li><li data-en-html="&lt;strong&gt;Regulated services, with guidance&lt;/strong&gt;We help clients subscribe to insurance and simple financial services where available and permitted, with the responsible provider&#x27;s conditions explained before any decision." data-fr-html="&lt;strong&gt;Services réglementés, avec accompagnement&lt;/strong&gt;Nous aidons les clients à souscrire à des assurances et à des services financiers simples, là où c&#x27;est offert et permis, avec les conditions du fournisseur responsable expliquées avant toute décision."><strong>Regulated services, with guidance</strong>We help clients subscribe to insurance and simple financial services where available and permitted, with the responsible provider&#x27;s conditions explained before any decision.</li></ul>
+<h2 data-en="For partner companies" data-fr="Pour les compagnies partenaires">For partner companies</h2><hr class="rule" aria-hidden="true" />
+<p data-en="If your company offers a service people need, OXON can become your external sales force. You keep your product, your brand and your client relationship; we bring the sales effort, the client conversations and the follow-up." data-fr="Si votre compagnie offre un service dont les gens ont besoin, OXON peut devenir votre force de vente externe. Vous gardez votre produit, votre marque et votre relation client; nous apportons l&#x27;effort de vente, les conversations avec les clients et le suivi.">If your company offers a service people need, OXON can become your external sales force. You keep your product, your brand and your client relationship; we bring the sales effort, the client conversations and the follow-up.</p>
+<h2 data-en="How it works" data-fr="Comment ça marche">How it works</h2><hr class="rule" aria-hidden="true" />
+<ol class="steps"><li data-en="A partner company entrusts OXON with an offer to sell." data-fr="Une compagnie partenaire confie à OXON une offre à vendre.">A partner company entrusts OXON with an offer to sell.</li><li data-en="OXON presents the offer clearly to clients and answers their questions." data-fr="OXON présente l&#x27;offre clairement aux clients et répond à leurs questions.">OXON presents the offer clearly to clients and answers their questions.</li><li data-en="Interested clients sign their contract, subscription or sign-up with the partner company." data-fr="Les clients intéressés signent leur contrat, leur abonnement ou leur souscription avec la compagnie partenaire.">Interested clients sign their contract, subscription or sign-up with the partner company.</li><li data-en="OXON stays available for follow-up after the sale." data-fr="OXON reste disponible pour le suivi après la vente.">OXON stays available for follow-up after the sale.</li></ol>
+<h2 data-en="Our approach and values" data-fr="Notre approche et nos valeurs">Our approach and values</h2><hr class="rule" aria-hidden="true" />
+<figure><img src="conseillere-oxon.jpg" alt="A professional advisor in an office" data-en-alt="A professional advisor in an office" data-fr-alt="Une conseillère professionnelle dans un bureau" width="933" height="750" loading="lazy" /><figcaption data-en="Guidance, person to person" data-fr="Un accompagnement, de personne à personne">Guidance, person to person</figcaption></figure>
+<p data-en="Transparency, guidance and service guide everything we do. We listen first, explain every offer in plain language — what is included, what it costs and what the conditions are — with no pressure and no surprises. And we stay available after the sale." data-fr="La transparence, l&#x27;accompagnement et le service guident tout ce que nous faisons. Nous écoutons d&#x27;abord, nous expliquons chaque offre en langage simple — ce qui est inclus, combien ça coûte et quelles sont les conditions — sans pression et sans surprises. Et nous restons disponibles après la vente.">Transparency, guidance and service guide everything we do. We listen first, explain every offer in plain language — what is included, what it costs and what the conditions are — with no pressure and no surprises. And we stay available after the sale.</p>
+<h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2><hr class="rule" aria-hidden="true" />
+<h3 data-en="Who signs the contract?" data-fr="Qui signe le contrat?">Who signs the contract?</h3>
+<p data-en="The client signs with the partner company that provides the service. OXON presents the offer and helps the client through the sign-up." data-fr="Le client signe avec la compagnie partenaire qui fournit le service. OXON présente l&#x27;offre et accompagne le client dans la souscription.">The client signs with the partner company that provides the service. OXON presents the offer and helps the client through the sign-up.</p>
+<h3 data-en="I am a company. How do we start?" data-fr="Je suis une compagnie. Comment commence-t-on?">I am a company. How do we start?</h3>
+<p data-en="Contact us, tell us about your offer, and we will discuss together whether OXON is the right sales force for it." data-fr="Écrivez-nous, parlez-nous de votre offre, et nous verrons ensemble si OXON est la bonne force de vente pour elle.">Contact us, tell us about your offer, and we will discuss together whether OXON is the right sales force for it.</p>
+<h3 data-en="I want to work in sales. Where do I apply?" data-fr="Je veux travailler dans la vente. Où postuler?">I want to work in sales. Where do I apply?</h3>
+<p data-en="Use the Apply for a job page. We look for serious, motivated people who enjoy talking with clients." data-fr="Utilisez la page Postuler pour un emploi. Nous cherchons des personnes sérieuses et motivées, qui aiment parler avec les clients.">Use the Apply for a job page. We look for serious, motivated people who enjoy talking with clients.</p>
+<a class="cta" href="partners.html" data-en="Become a partner" data-fr="Devenir partenaire">Become a partner</a>
+<a class="cta" href="apply.html" data-en="Apply for a job" data-fr="Postuler pour un emploi">Apply for a job</a></main><footer class="site"><div>© 2026 OXON</div><nav aria-label="Footer"><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a><a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Privacy</a><a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Legal notice</a></nav><div data-en="Photos: Pexels" data-fr="Photos : Pexels">Photos: Pexels</div></footer><div id="veil" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><p id="fallback" data-en="Your browser cannot display this effect (WebGL unavailable)." data-fr="Ton navigateur ne peut pas afficher cet effet (WebGL non disponible).">Your browser cannot display this effect (WebGL unavailable).</p><button id="toggle" type="button" aria-pressed="false">Pause</button><script>(function(){var btn=document.getElementById('langBtn'),toggle=document.getElementById('toggle'),saved=null;try{saved=localStorage.getItem('oxon-lang')}catch(e){}var lang=saved==='fr'?'fr':'en';function apply(next){lang=next==='fr'?'fr':'en';window.__oxonLang=lang;document.documentElement.lang=lang;document.title=lang==='fr'?'À propos de nous — OXON':'About us — OXON';document.querySelectorAll('[data-en][data-fr]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});document.querySelectorAll('[data-en-html][data-fr-html]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+lang+'-html')});document.querySelectorAll('[data-en-aria][data-fr-aria]').forEach(function(el){el.setAttribute('aria-label',el.getAttribute('data-'+lang+'-aria'))});document.querySelectorAll('[data-en-alt][data-fr-alt]').forEach(function(el){el.alt=el.getAttribute('data-'+lang+'-alt')});document.querySelectorAll('[data-en-ph][data-fr-ph]').forEach(function(el){el.placeholder=el.getAttribute('data-'+lang+'-ph')});btn.querySelectorAll('[data-lang-label]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang-label')===lang)});btn.setAttribute('aria-label',lang==='en'?'Passer en français':'Switch to English');if(toggle&&toggle.textContent!=='Pause')toggle.textContent=lang==='fr'?'Reprendre':'Resume';try{localStorage.setItem('oxon-lang',lang)}catch(e){}}btn.addEventListener('click',function(){apply(lang==='en'?'fr':'en')});apply(lang);})();</script><script>
       (function () {
         var canvas = document.getElementById('gl');
         var button = document.getElementById('toggle');
@@ -425,6 +363,4 @@
         draw(elapsed);
         setRunning(running);
       })();
-    </script>
-  </body>
-</html>
+    </script></body></html>
