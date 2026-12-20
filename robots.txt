@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kaliwinki.github.io/theme-gold/sitemap.xml
